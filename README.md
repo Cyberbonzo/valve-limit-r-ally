@@ -1,6 +1,6 @@
 # Valve Limit R — ROG Ally / Bazzite
 
-Version 0.1.4. Bring your own legally obtained game files. This repository contains only original integration code and documentation, under the MIT license. It includes no game executable, assets, saves, artwork or third-party runtime binaries.
+Version 0.1.5. Bring your own legally obtained game files. This repository contains only original integration code and documentation, under the MIT license. It includes no game executable, assets, saves, artwork or third-party runtime binaries.
 
 The integration provides direct ROG Ally controls, a pause screen, native cabinet storage backups and a local HD build. Races render at **1920×1080 with a true 16:9 camera**, preserving vertical field of view and revealing more scenery horizontally. Cars are not stretched or cropped. A small original Direct3D 9 bridge gives the interface a uniform scale and keeps it centered in a 1440×1080 safe area. Original 2D backgrounds and movies retain their proportions and can have margins; they do not gain extra artwork from a camera change. The original textures and fonts remain low resolution. Active races now render at approximately **60 FPS with scene-pose interpolation**, while physics and game updates retain their original approximately 30 Hz rate.
 
@@ -12,13 +12,17 @@ f3cfe44a82b16d935d8e6dc46c83cb9893483c2b6018d65e4ed911063061d70e
 
 ## Requirements and installation
 
-Tested on ROG Ally with Bazzite, GE-Proton11-12, Python 3, SDL2, Pillow, fontconfig, GCC (i386 code generation) and GNU binutils. The compiler produces a freestanding bridge and does not require 32-bit libc. Reuse existing dependencies when available.
+Tested on ROG Ally with Bazzite, GE-Proton11-19, Python 3, SDL2, Pillow, fontconfig, GCC (i386 code generation) and GNU binutils. The compiler produces a freestanding bridge and does not require 32-bit libc. Reuse existing dependencies when available.
 
 1. Place the project in `~/Games/ValveLimitR` and your game files in `game/`, with `game/launcher.exe` and the original data folders.
 2. Obtain `wal-loader.exe`, `wal_typex.dll` and the Valve Limit R profile `valve-limit-r.yaml` from the official [Windows Arcade Loader project](https://github.com/aderumier/windowsarcadeloader). Place these in `dependencias/`. The tested runtime release is v0.1. Keep its GPL license with your private installation; it is distributed separately from this project.
 3. Build locally on Linux: `python3 source/build.py`. This validates the original file, creates `game/valve-ally.exe`, and records its hash in `docs/hd-build.json`. The original remains intact.
 4. Run `chmod +x jogar.sh`, then add `jogar.sh` to Steam as a non-Steam shortcut. Do not force a Steam compatibility tool on this shell script; it invokes Proton itself. Set the shortcut display resolution to 1920×1080 and disable Steam Input for the shortcut, since this integration reads the physical controller directly.
-5. Close other games before launching. Run `./jogar.sh`. Set `VALVE_PROTON` to the full Proton executable path if using another installed version.
+5. Close other games before launching. Run `./jogar.sh`. The launcher checks GE-Proton11-19 and GE-Proton11-12 first, then other installed GE-Proton 11 builds in descending numerical order, followed by other GE versions. It also checks Steam's Proton 11.0, Experimental and 10.0 in the default library. Set `VALVE_PROTON` to the absolute path of the Proton executable to pin a different build. A missing explicit override stops launch with an error.
+
+### Repair an existing 0.1.4 installation
+
+With the game closed, replace only `source/run.py` from this release. Keep your existing Steam shortcut, prefix, cabinet files and settings. You can check the selected path in `logs/session.log`. The first launch after changing Proton can take longer while it updates the prefix. If Steam returns to the library, start `./jogar.sh` in a terminal to see startup errors.
 
 The launcher reads the upstream standalone cabinet setting from the external profile. No online service or linked cabinet is required. First-time native calibration is required on a fresh installation; an existing calibrated cabinet save is retained.
 

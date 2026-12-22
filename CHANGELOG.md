@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 — 2026-12-22
+
+- Fix startup when GE-Proton11-12 has been removed. The launcher selects an available runtime and records the path in the session log.
+- Respect explicit VALVE_PROTON paths and report missing executables before launching the controller helper.
+- Verified two launches through Steam on Bazzite with GE-Proton11-19. Tested a 1920×1080 race with steering, acceleration, braking and pause. Both cabinet data files passed validation.
+
 ## 0.1.4 — 2026-11-16
 
 - Fix camera-following character jitter by interpolating animated-character root transforms with the camera.
